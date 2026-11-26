@@ -1,5 +1,5 @@
 ##Base code for analysis of ecological effects of released gamebirds on tree flora at different distances from pens 
-##Latest version 31 March 2026
+##Latest version 26 November 2026
 
 library(lme4)
 library(car)
@@ -41,15 +41,10 @@ master$Cat_Trans_Dist<-factor(master$Cat_Trans_Dist, labels = c("10m", "100m", "
 ############# Q1 What is the response of N Tolerant indicator species? 
 
 # any_neg_indicator
-model1<-glmmTMB(any_neg_indicator~Cat_Trans_Dist + Tree_Spp + (Cat_Trans_Dist|Site), 
+model1<-glmmTMB(any_neg_indicator~Cat_Trans_Dist + Tree_Spp + (1|Site/Cat_Trans_Dist/Tree_Code), 
                 ziformula = ~0,
                 family = nbinom2(link = "log"),
                 data = master)
-# Used to test if including random slope led to an improvement. It did, so these were retained.
-##model2<-glmmTMB(any_neg_indicator~Cat_Trans_Dist + Tree_Spp + (1|Site), 
-##                ziformula = ~0, 
-##                family = nbinom2(link = "log"),
-##                data = master)
 
 # test for zero-inflation using DHARMa
 simulationOutput <- simulateResiduals(fittedModel = model1)
@@ -168,7 +163,7 @@ dev.off()
 ############# Q2 What is the response of N Sensitive indicator species? #############
 
 # any_pos_indicator
-model1<-glmmTMB(any_pos_indicator~Cat_Trans_Dist + Tree_Spp + (Cat_Trans_Dist|Site), 
+model1<-glmmTMB(any_pos_indicator~Cat_Trans_Dist + Tree_Spp + (1|Site/Cat_Trans_Dist/Tree_Code), 
                 ziformula = ~0,
                 family = nbinom2(link = "log"),
                 data = master)
